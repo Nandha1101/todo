@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react'
 import Create from './Create'
 import axios from 'axios'
-import { BsFillCheckCircleFill } from 'react-icons/bs'
+import { BsFillCheckCircleFill, BsCircleFill, BsFillTrashFill } from 'react-icons/bs'
 
 function Home() {
     const [todos,setTodos] = useState([])
@@ -12,7 +12,7 @@ function Home() {
     },[])
 
     const handleEdit = (id) => {
-        axios.put('http://localhost:3001/update'+id)
+        axios.put('http://localhost:3001/update/'+id)
         .then(result => {
             location.reload()
         })
@@ -20,7 +20,7 @@ function Home() {
     }
 
      const handleDelete = (id) => {
-        axios.put('http://localhost:3001/delete'+id)
+        axios.delete('http://localhost:3001/delete/'+id)
         .then(result => {
             location.reload()
         })
